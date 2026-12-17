@@ -6,7 +6,7 @@
   <title>yukiyanArt App Portal & Feedback Hub</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#4F46E5">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=30">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Firebase SDKs (Compat versions for smooth web integration) -->
@@ -24,12 +24,20 @@
   </div>
   <script>
     (function() {
+      var s = document.getElementById('splashScreen');
+      if (!s) return;
       try {
         if (sessionStorage.getItem('yukiyanArt_splash_shown') === '1') {
-          var s = document.getElementById('splashScreen');
-          if (s) s.style.display = 'none';
+          s.style.display = 'none';
+          window.__splashHandledInPage = true;
+          return;
         }
+        sessionStorage.setItem('yukiyanArt_splash_shown', '1');
       } catch (e) {}
+      window.__splashHandledInPage = true;
+      var dismiss = function() { s.classList.add('fade-out'); };
+      s.addEventListener('click', dismiss, { once: true });
+      setTimeout(dismiss, 600);
     })();
   </script>
 
@@ -349,7 +357,7 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=30"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW reg error:', err));

@@ -778,6 +778,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Splash Screen Fade-out (600ms on first visit per session; skipped on reload/navigation)
 function handleSplashScreen() {
+  if (window.__splashHandledInPage) return;
   const splash = document.getElementById('splashScreen');
   if (!splash) return;
 
