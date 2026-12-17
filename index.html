@@ -16,12 +16,22 @@
   <script src="firebase_config.js"></script>
 </head>
 <body>
-  <!-- 1. Full HD App Opening Splash Screen (1.2 seconds intro) -->
+  <!-- 1. Full HD App Opening Splash Screen (Shown once per session) -->
   <div id="splashScreen" class="splash-screen">
     <div class="splash-content">
       <img src="assets/icons/yukiyanart_splash_fhd.jpg" class="splash-logo-fhd" alt="yukiyanArt Full HD Logo">
     </div>
   </div>
+  <script>
+    (function() {
+      try {
+        if (sessionStorage.getItem('yukiyanArt_splash_shown') === '1') {
+          var s = document.getElementById('splashScreen');
+          if (s) s.style.display = 'none';
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <div class="app-container">
     <!-- Header with Pop Logo + Brand Text + Chic Badge -->
@@ -57,8 +67,8 @@
       </div>
     </header>
 
-    <!-- Simulated Deep Link Bar with Real Apps -->
-    <div class="deeplink-simulator">
+    <!-- Simulated Deep Link Bar (Hidden in production, visible only in local dev / ?dev=1) -->
+    <div class="deeplink-simulator" id="deeplinkSimulator" style="display: none;">
       <span class="sim-label"><i class="fa-solid fa-link"></i> 各アプリからのリンク移動テスト:</span>
       <button class="sim-btn" onclick="simulateDeepLink('chronos')">Chronosから開く</button>
       <button class="sim-btn" onclick="simulateDeepLink('sub_monitor_manager')">SubMonitorから開く</button>
@@ -177,6 +187,19 @@
         </div>
       </div>
     </main>
+
+    <!-- Global Footer -->
+    <footer class="app-footer">
+      <div class="footer-links">
+        <a href="/privacy.html"><i class="fa-solid fa-shield-halved"></i> プライバシーポリシー</a>
+        <a href="/terms.html"><i class="fa-solid fa-file-contract"></i> 利用規約</a>
+        <a href="/about.html"><i class="fa-solid fa-circle-info"></i> 運営者情報・このサイトについて</a>
+      </div>
+      <div class="footer-meta">
+        <span>運営：yukiyanaArt (yukiyanArt)</span>
+        <span>&copy; 2026 yukiyanaArt / yukiyanArt Feedback &amp; Release Hub</span>
+      </div>
+    </footer>
 
     <!-- Modal 0: Download & Install Instructions Modal -->
     <div class="modal-overlay" id="downloadModalOverlay">

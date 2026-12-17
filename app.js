@@ -724,12 +724,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (appIdParam === 'cleansense' || appIdParam === 'smart_pc_organizer') appIdParam = 'cccc';
   }
   
+  const tabParam = urlParams.get('tab');
   if (appIdParam && appsData.some(a => a.id === appIdParam)) {
     state.currentAppId = appIdParam;
     state.sourceAppId = appIdParam;
     switchMainTab('apps');
+  } else if (tabParam === 'apps' || tabParam === 'news') {
+    switchMainTab(tabParam);
   } else {
     switchMainTab('portal');
+  }
+
+  // Show Deep Link Simulator only in local dev environment or when ?dev=1 is passed
+  const devBar = document.getElementById('deeplinkSimulator');
+  if (devBar) {
+    const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname) || window.location.protocol === 'file:';
+    if (isLocalHost || urlParams.get('dev') === '1') {
+      devBar.style.display = 'flex';
+    } else {
+      devBar.style.display = 'none';
+    }
   }
 
   // Firebase Real Auth Listener (Strict Google Auth, No localStorage bypass)
@@ -762,14 +776,31 @@ document.addEventListener('DOMContentLoaded', () => {
   initAdSlider();
 });
 
-// Splash Screen Fade-out (1.2 seconds)
+// Splash Screen Fade-out (600ms on first visit per session; skipped on reload/navigation)
 function handleSplashScreen() {
   const splash = document.getElementById('splashScreen');
-  if (splash) {
-    setTimeout(() => {
-      splash.classList.add('fade-out');
-    }, 1200);
+  if (!splash) return;
+
+  let alreadyShown = false;
+  try {
+    alreadyShown = sessionStorage.getItem('yukiyanArt_splash_shown') === '1';
+  } catch (e) {}
+
+  if (alreadyShown) {
+    splash.style.display = 'none';
+    return;
   }
+
+  try {
+    sessionStorage.setItem('yukiyanArt_splash_shown', '1');
+  } catch (e) {}
+
+  const dismissSplash = () => {
+    splash.classList.add('fade-out');
+  };
+
+  splash.addEventListener('click', dismissSplash, { once: true });
+  setTimeout(dismissSplash, 600);
 }
 
 // ----------------------------------------------------

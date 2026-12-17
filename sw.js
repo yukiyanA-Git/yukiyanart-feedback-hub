@@ -1,7 +1,11 @@
-const CACHE_NAME = 'yukiyanart-hub-v28';
+const CACHE_NAME = 'yukiyanart-hub-v29';
 const ASSETS_TO_CACHE = [
   './index.html',
+  './privacy.html',
+  './terms.html',
+  './about.html',
   './style.css',
+  './legal.css',
   './app.js',
   './manifest.json',
   './assets/icons/yukiyanart_logo.jpg',
